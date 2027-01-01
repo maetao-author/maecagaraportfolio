@@ -383,7 +383,7 @@ dialog{background:var(--paperT) 0 0/320px,#fdf9f3;background-blend-mode:multiply
 /* the letter: no fold, new words fade in without breaking the line, and a long letter can rise above the envelope */
 .letter em.new{display:inline;animation:inkin .6s both}@keyframes inkin{from{opacity:0}}.well{overflow:visible;clip-path:inset(-500px 0 0 0)}.letter{padding-bottom:43.500cqw}
 /* the message form: on the domain the letter goes straight to Mae's inbox */
-#mail-from,#more{display:block;width:min(100%,340px);min-height:48px;padding:8px 14px;border:0;border-radius:3px;background:var(--paperT) 0 0/320px,#fffaf3;background-blend-mode:multiply;box-shadow:inset 0 2px 4px rgb(40 15 20/.38),inset 0 0 0 1px rgb(80 30 40/.28),0 1px 0 rgb(255 255 255/.7);color:var(--wine);font:16px/1.45 Archivo,Arial,sans-serif}#more{width:min(100%,460px);min-height:112px;resize:vertical}.hello label{margin-top:14px}.live-only{display:none}.live .live-only{display:block}.trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.told{min-height:1.5em;margin:10px 0 0;font-weight:700}.told.bad{color:#8a1331}
+#mail-from,#more{display:block;width:min(100%,340px);min-height:48px;padding:8px 14px;border:0;border-radius:3px;background:var(--paperT) 0 0/320px,#fffaf3;background-blend-mode:multiply;box-shadow:inset 0 2px 4px rgb(40 15 20/.38),inset 0 0 0 1px rgb(80 30 40/.28),0 1px 0 rgb(255 255 255/.7);color:var(--wine);font:16px/1.45 Archivo,Arial,sans-serif}#more{width:min(100%,460px);min-height:112px;resize:vertical}.hello label{margin-top:14px}.live-only{display:none}.inbox-on .live-only{display:block}.trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.told{min-height:1.5em;margin:10px 0 0;font-weight:700}.told.bad{color:#8a1331}
 #added{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;white-space:pre-line;overflow-wrap:anywhere}#added:empty,#ask[hidden]{display:none}#send[aria-disabled=true]{opacity:.65;pointer-events:none}
 .mailer.off{animation:post 2.3s .75s both}@keyframes post{0%{transform:none}14%{transform:translateY(16px) rotate(-2deg) scale(.985);animation-timing-function:cubic-bezier(.6,0,.8,.4)}50%{transform:translate(34vw,-115vh) rotate(16deg) scale(.8);opacity:1}51%{transform:translate(34vw,-115vh);opacity:0}52%{transform:translateY(130px);opacity:0;animation-timing-function:cubic-bezier(.2,.9,.3,1)}100%{transform:none;opacity:1}}
 /* flip pad: the student support page */
@@ -912,7 +912,7 @@ from.addEventListener('input', write); more.addEventListener('input', () => {mai
 if (LIVE) {
   const told = $('#told'), say = (t, bad, field) => {told.textContent = t; told.classList.toggle('bad', !!bad); field?.focus()};
   const post = (path, body) => fetch(INBOX + path, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(body), keepalive: true});
-  root.classList.add('live'); $('span', sender).textContent = 'Send'; let busy = false;
+  root.classList.add('inbox-on'); $('span', sender).textContent = 'Send'; let busy = false;
   [from, mailFrom, more].forEach(f => f.addEventListener('input', () => {if (told.classList.contains('bad')) say('')}));
   const byEmail = () => {$('span', sender).textContent = 'Open in email'; sender.dataset.mail = '1'};
   sender.addEventListener('click', async e => {
