@@ -382,6 +382,10 @@ dialog{background:var(--paperT) 0 0/320px,#fdf9f3;background-blend-mode:multiply
 .lid .web::before{content:"";position:absolute;z-index:1;left:1.8%;top:0;width:5.6%;height:7.9%;background:radial-gradient(circle closest-side,#d5566c 90%,transparent) 0 50%/22% 100% no-repeat,radial-gradient(circle closest-side,#e0b06a 90%,transparent) 50% 50%/22% 100% no-repeat,radial-gradient(circle closest-side,#86b3a0 90%,transparent) 100% 50%/22% 100% no-repeat}
 /* the letter: no fold, new words fade in without breaking the line, and a long letter can rise above the envelope */
 .letter em.new{display:inline;animation:inkin .6s both}@keyframes inkin{from{opacity:0}}.well{overflow:visible;clip-path:inset(-500px 0 0 0)}.letter{padding-bottom:43.500cqw}
+/* the message form: on the domain the letter goes straight to Mae's inbox */
+#mail-from,#more{display:block;width:min(100%,340px);min-height:48px;padding:8px 14px;border:0;border-radius:3px;background:var(--paperT) 0 0/320px,#fffaf3;background-blend-mode:multiply;box-shadow:inset 0 2px 4px rgb(40 15 20/.38),inset 0 0 0 1px rgb(80 30 40/.28),0 1px 0 rgb(255 255 255/.7);color:var(--wine);font:16px/1.45 Archivo,Arial,sans-serif}#more{width:min(100%,460px);min-height:112px;resize:vertical}.hello label{margin-top:14px}.live-only{display:none}.live .live-only{display:block}.trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.told{min-height:1.5em;margin:10px 0 0;font-weight:700}.told.bad{color:#8a1331}
+#added{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;white-space:pre-line;overflow-wrap:anywhere}#added:empty,#ask[hidden]{display:none}#send[aria-disabled=true]{opacity:.65;pointer-events:none}
+.mailer.off{animation:post 2.3s .75s both}@keyframes post{0%{transform:none}14%{transform:translateY(16px) rotate(-2deg) scale(.985);animation-timing-function:cubic-bezier(.6,0,.8,.4)}50%{transform:translate(34vw,-115vh) rotate(16deg) scale(.8);opacity:1}51%{transform:translate(34vw,-115vh);opacity:0}52%{transform:translateY(130px);opacity:0;animation-timing-function:cubic-bezier(.2,.9,.3,1)}100%{transform:none;opacity:1}}
 /* flip pad: the student support page */
 .page.ice{--next:#5e1a2c;background:linear-gradient(rgb(20 40 60/.2),transparent 12%),var(--linenT) 0 0/480px,#c9dfe7;background-blend-mode:multiply}.page.tan{--next:#c9dfe7}.index .ice{background:var(--linenT) 0 0/480px,#c9dfe7;background-blend-mode:multiply}.page.ice li .i{color:#8a1f39}
 .fit{gap:6px;align-content:start}.fit .cap span{float:right;font-size:16px;letter-spacing:0;line-height:1.7;color:#8a1f39}.fit>button{text-align:left;border:0;padding:9px 13px;font-size:15.5px;line-height:1.3;border-radius:3px;background:var(--paperT) 0 0/320px,#f8ece0;background-blend-mode:multiply;box-shadow:0 1px 1px rgb(60 20 25/.28),0 3px 4px -2px rgb(60 20 25/.3)}.fit>button:hover{background-color:#f6dbe0}
@@ -601,10 +605,14 @@ body:has(#bar) footer{padding-bottom:130px}
     <p>Pick what you need help with and the letter writes itself. Then send it to me.</p>
     <div class="needs" role="group" aria-label="What you need help with"><button type="button" aria-pressed="false" data-need="student support">Student support</button><button type="button" aria-pressed="false" data-need="answering customers">Answering customers</button><button type="button" aria-pressed="false" data-need="my Etsy shop">My Etsy shop</button><button type="button" aria-pressed="false" data-need="social media">Social media</button><button type="button" aria-pressed="false" data-need="email campaigns">Email campaigns</button><button type="button" aria-pressed="false" data-need="invoices and refunds">Invoices and refunds</button><button type="button" aria-pressed="false" data-need="trackers and research">Trackers and research</button><button type="button" aria-pressed="false" data-need="something else">Something else</button></div>
     <label for="from">Your name</label><input id="from" name="from" autocomplete="name" maxlength="60">
+    <div class="live-only"><label for="mail-from">Your email</label><input id="mail-from" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254"></div>
+    <label for="more">Your message</label><textarea id="more" name="message" rows="4" maxlength="4000"></textarea>
+    <input class="trap" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="told" id="told" role="status"></p>
     <address><a href="mailto:cagaramaes@gmail.com"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>cagaramaes@gmail.com</a><a href="tel:+639460529274"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>+63 946 052 9274</a><span><svg class="i" aria-hidden="true"><use href="#i-map-pin"/></svg>Cebu, Philippines</span><span><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>US Eastern hours: 7 to 11 AM daily, 1 to 8 PM on webinar and campaign days</span></address></div>
   <div class="mailer open" id="mailer"><div class="back"></div>
-    <div class="well"><div class="letter" aria-live="polite"><p>Hi Mae,</p><p id="ask">I need help with <em>…</em></p><p id="sign">Talk soon!</p>
-      <div class="row mid"><a class="btn dark" id="send" href="mailto:cagaramaes@gmail.com"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Open in email</a><button type="button" class="btn" id="copy"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy message</span></button></div></div></div>
+    <div class="well"><div class="letter" aria-live="polite"><p>Hi Mae,</p><p id="ask">I need help with <em>…</em></p><p id="added"></p><p id="sign">Talk soon!</p>
+      <div class="row mid"><a class="btn dark" id="send" href="mailto:cagaramaes@gmail.com"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg><span>Open in email</span></a><button type="button" class="btn" id="copy"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy message</span></button></div></div></div>
     <span class="front" aria-hidden="true"></span>
     <span class="flap" aria-hidden="true"></span>
     <button type="button" class="wax" id="wax" aria-label="Open or close the envelope" data-cur="open"></button><span class="nudge n-seal" aria-hidden="true"><span>press the seal</span><svg viewBox="0 0 110 56"><path pathLength="1" d="M4 36C12 14 26 13 30 31C33 48 45 48 47 32C49 14 62 11 65 27C67 43 52 45 55 30C59 14 82 17 102 34"/><path pathLength="1" d="M85 39L103 35L96 18"/></svg></span></div>
@@ -888,16 +896,44 @@ const asks = $$('[data-need]'), from = $('#from'), mailer = $('#mailer'), said =
 const ADDRESS = 'cagaramaes@gmail.com';
 const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
 const picked = () => asks.filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.need);
-const message = () => `Hi Mae,\n\nI need help with ${list(picked()) || '...'}.\n\nTalk soon!${from.value.trim() ? '\n' + from.value.trim() : ''}`;
+const INBOX = 'https://mae-inbox.mtao-author.workers.dev', LIVE = /(^|\.)maecagaraportfolio\.site$/.test(location.hostname); // the inbox only takes letters from the domain
+const more = $('#more'), mailFrom = $('#mail-from'), sender = $('#send');
+const message = () => ['Hi Mae,', picked().length || !more.value.trim() ? `I need help with ${list(picked()) || '...'}.` : '', more.value.trim(), 'Talk soon!' + (from.value.trim() ? '\n' + from.value.trim() : '')].filter(Boolean).join('\n\n');
 function write() {
   const p = picked(), ask = $('#ask'); ask.textContent = 'I need help with ';
   if (!p.length) {const e = document.createElement('em'); e.textContent = '…'; ask.append(e)}
   p.forEach((n, i) => {const e = document.createElement('em'); e.textContent = n; if (!said.has(n)) e.className = 'new'; ask.append(e, i === p.length - 1 ? '.' : i === p.length - 2 ? ' and ' : ', ')});
+  ask.hidden = !p.length && !!more.value.trim(); $('#added').textContent = more.value.trim();
   said.clear(); p.forEach(n => said.add(n)); $('#sign').textContent = 'Talk soon!' + (from.value.trim() ? '\n' + from.value.trim() : '');
   $('#send').href = `mailto:${ADDRESS}?subject=${encodeURIComponent('Help with ' + (list(p) || 'my work'))}&body=${encodeURIComponent(message())}`;
 }
 asks.forEach(b => b.addEventListener('click', () => {b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); mailer.classList.add('open'); write()}));
-from.addEventListener('input', write); write();
+from.addEventListener('input', write); more.addEventListener('input', () => {mailer.classList.add('open'); write()}); write();
+if (LIVE) {
+  const told = $('#told'), say = (t, bad, field) => {told.textContent = t; told.classList.toggle('bad', !!bad); field?.focus()};
+  const post = (path, body) => fetch(INBOX + path, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(body), keepalive: true});
+  root.classList.add('live'); $('span', sender).textContent = 'Send'; let busy = false;
+  [from, mailFrom, more].forEach(f => f.addEventListener('input', () => {if (told.classList.contains('bad')) say('')}));
+  const byEmail = () => {$('span', sender).textContent = 'Open in email'; sender.dataset.mail = '1'};
+  sender.addEventListener('click', async e => {
+    if (sender.dataset.mail) return; e.preventDefault(); if (busy) return;
+    if (!picked().length && !more.value.trim()) return say('Pick what you need help with, or write a message.', 1, more);
+    if (!from.value.trim()) return say('Add your name.', 1, from);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mailFrom.value.trim())) return say('Check your email address.', 1, mailFrom);
+    busy = true; sender.setAttribute('aria-disabled', 'true'); say('Sending…');
+    try {
+      const r = await post('/api/contact', {name: from.value.trim(), email: mailFrom.value.trim(), subject: picked().length ? 'Help with ' + list(picked()) : '', message: message(), website: $('#website').value});
+      const b = await r.json().catch(() => ({}));
+      if (r.ok) {
+        say('Sent!'); mailer.classList.remove('open'); mailer.classList.add('off');
+        later(2300, () => {asks.forEach(a => a.setAttribute('aria-pressed', 'false')); more.value = ''; write()});
+        later(3200, () => {mailer.classList.remove('off'); mailer.classList.add('open')});
+      } else {say(b.error || 'That didn’t send.', 1); if (r.status >= 500) byEmail()}
+    } catch {say('That didn’t send. You can open it in your email instead.', 1); byEmail()}
+    busy = false; sender.removeAttribute('aria-disabled');
+  });
+  post('/api/visit', {ref: document.referrer}).catch(() => {}); // counts a visit, without cookies
+}
 $$('[data-pick]').forEach(a => a.addEventListener('click', () => {const i = {0: [0], 1: [1], 2: [3, 4], 3: [5, 6]}[a.dataset.pick]; asks.forEach((b, j) => {if (i.includes(j)) b.setAttribute('aria-pressed', 'true')}); write()}));
 $('#wax').addEventListener('click', () => mailer.classList.toggle('open'));
 $('#copy').addEventListener('click', async e => {
